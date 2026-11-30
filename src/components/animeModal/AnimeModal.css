@@ -22,10 +22,23 @@
 }
 
 .anime-modal img { width: 100%; height: 100%; object-fit: cover; }
-.anime-modal div { padding: 35px 25px; }
+.anime-modal > div { padding: 35px 25px; }
 .anime-modal h2 { margin-top: 0; }
 .anime-details { color: var(--blue); font-weight: bold; }
 .modal-close { position: absolute; top: 12px; right: 12px; cursor: pointer; }
+
+/* Edit and delete buttons */
+.anime-actions { display: flex; gap: 10px; padding: 0; }
+.anime-actions button { border: 0; cursor: pointer; }
+.delete-button {
+  margin-top: 14px;
+  padding: 13px 24px;
+  border-radius: 28px;
+  background: #a12626;
+  color: white;
+}
+
+.anime-edit-form { grid-column: 1 / -1; padding: 35px; }
 
 /* Phone layout */
 @media (max-width: 550px) {

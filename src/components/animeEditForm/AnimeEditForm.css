@@ -1,0 +1,24 @@
+/* Edit form */
+.anime-edit-form {
+  width: 100%;
+  display: grid;
+  gap: 14px;
+}
+
+.anime-edit-form h2 { margin: 0; }
+.anime-edit-form label { font-weight: bold; }
+
+.anime-edit-form input, .anime-edit-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.anime-edit-form textarea { min-height: 90px; resize: vertical; }
+.edit-buttons { display: flex; gap: 10px; }
+.edit-buttons button { border: 0; cursor: pointer; }
+.cancel-button { padding: 10px 18px; border-radius: 8px; }

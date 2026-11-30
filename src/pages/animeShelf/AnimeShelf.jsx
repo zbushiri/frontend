@@ -16,6 +16,9 @@ const AnimeShelf = () => {
   const [animeList, setAnimeList] = useState([]);
   const [selectedAnime, setSelectedAnime] = useState(null);
   const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState("");
+  const [success, setSuccess] = useState(false);
 
   /* Loads the Anime Shelf */
   useEffect(() => {
@@ -25,6 +28,8 @@ const AnimeShelf = () => {
         setAnimeList(response.data);
       } catch {
         setError(true);
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -33,7 +38,33 @@ const AnimeShelf = () => {
 
   /* Adds the new anime to the page */
   const addAnime = (anime) => {
-    setAnimeList([...animeList, anime]);
+    setAnimeList((list) => [...list, anime]);
+  };
+
+  /* Shows the edited anime without refreshing the page */
+  const editAnime = (editedAnime) => {
+    setAnimeList((list) => list.map((anime) =>
+      anime._id === editedAnime._id ? editedAnime : anime
+    ));
+    setSelectedAnime(null);
+    setSuccess(true);
+    setMessage("Anime edited successfully.");
+  };
+
+  /* Deletes the anime from the server and page */
+  const deleteAnime = async (animeId) => {
+    try {
+      await axios.delete(`${server}/api/anime/${animeId}`);
+      setAnimeList((list) => list.filter((anime) => anime._id !== animeId));
+      setSelectedAnime(null);
+      setSuccess(true);
+      setMessage("Anime deleted successfully.");
+      return true;
+    } catch {
+      setSuccess(false);
+      setMessage("Anime could not be deleted.");
+      return false;
+    }
   };
 
   return (
@@ -48,7 +79,9 @@ const AnimeShelf = () => {
       <section className="cards anime-list">
         {/* Loading and error messages */}
         {error && <p className="anime-message">Anime could not be loaded.</p>}
-        {!error && animeList.length === 0 && <p className="anime-message">Loading anime...</p>}
+        {loading && <p className="anime-message">Loading anime...</p>}
+        {!loading && !error && animeList.length === 0 && <p className="anime-message">Your shelf is empty.</p>}
+        {message && <p className={success ? "anime-message form-success" : "anime-message form-error"}>{message}</p>}
         {animeList.map((anime) => (
           <Anime
             key={anime._id}
@@ -68,6 +101,9 @@ const AnimeShelf = () => {
         <AnimeModal
           anime={selectedAnime}
           image={`${server}/images/${selectedAnime.main_image}`}
+          server={server}
+          onEdit={editAnime}
+          onDelete={deleteAnime}
           onClose={() => setSelectedAnime(null)}
         />
       )}
