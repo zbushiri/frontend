@@ -27,7 +27,7 @@ const AnimeForm = (props) => {
   const validate = () => {
     if (form.title.trim().length < 2 || form.title.trim().length > 60) return "Enter a title between 2 and 60 characters.";
     if (form.genre.trim().length < 2 || form.genre.trim().length > 40) return "Enter a genre between 2 and 40 characters.";
-    if (!Number.isInteger(Number(form.year)) || form.year < 1900 || form.year > 2100) return "Enter a valid release year.";
+    if (!Number.isInteger(Number(form.year)) || form.year < 1900 || form.year > 2040) return "Enter a valid release year.";
     if (form.description.trim().length < 10 || form.description.trim().length > 300) return "Enter a description between 10 and 300 characters.";
     if (image && !image.type.startsWith("image/")) return "Please choose an image file.";
     return "";
@@ -79,7 +79,7 @@ const AnimeForm = (props) => {
       <form className="anime-form" onSubmit={submitForm}>
         <label>Title<input name="title" value={form.title} onChange={changeForm} required /></label>
         <label>Genre<input name="genre" value={form.genre} onChange={changeForm} required /></label>
-        <label>Release Year<input name="year" type="number" min="1900" max="2100" value={form.year} onChange={changeForm} required /></label>
+        <label>Release Year<input name="year" type="number" min="1900" max="2040" value={form.year} onChange={changeForm} required /></label>
         <label className="wide-field">Description<textarea name="description" minLength="10" maxLength="300" value={form.description} onChange={changeForm} required /></label>
         <label className="wide-field">Image (optional)<input type="file" accept="image/*" onChange={(event) => setImage(event.target.files[0])} /></label>
         <button className="button" type="submit">Add to Shelf</button>
